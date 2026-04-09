@@ -1,0 +1,20 @@
+\section{Implementation Details}
+\label{sec:system}
+
+Although the paper is centered on empirical results, two implementation details are essential for interpreting the experiments correctly: dataset normalization and distributed execution.
+
+\subsection{Dataset Normalization}
+The RESIDE-Indoor hazy images and clean targets are not always stored under a one-to-one filename convention. In the raw indoor data, a single clean image can correspond to multiple hazy variants with names such as \texttt{99\_10\_0.98125.png}, while the clear target may appear only as \texttt{99.png}. Since the training loader expects exact filename matching, the dataset was normalized by duplicating each clean image under the hazy filename associated with its synthesized pair. This preprocessing step does not alter image content, but it is necessary to preserve valid hazy/clean correspondence throughout training.
+
+\input{tables/dataset_repair_table.tex}
+
+Table~\ref{tab:dataset-repair} summarizes the corrected dataset after normalization. All experiments reported in the paper use this repaired form of RESIDE-Indoor.
+
+\subsection{Distributed Training}
+The training runs were executed with PyTorch DistributedDataParallel on four H200 GPUs. Distributed execution was used for a simple reason: the long 300-epoch schedule would otherwise require substantially more wall-clock time, making the controlled 15/50/300 comparison unnecessarily slow. The distributed launcher preserves the same backbone, optimizer, and data configuration as the official indoor setup while partitioning the batches across four devices.
+
+This implementation choice matters for the interpretation of the ablation. If the longest run were executed under a substantially different hardware or launcher configuration, improvements could be confounded with batch-behavior differences or reduced instability. Here, the execution mode is held fixed across all three runs, so the study remains focused on optimization length rather than on distributed-systems effects.
+
+\input{tables/run_summary.tex}
+
+Table~\ref{tab:run-summary} summarizes the three completed runs used in the study. The table should be read only as execution context for the controlled comparison; it is not itself a claim of novelty. The scientific interpretation remains the same: all three runs share the same training recipe, and only optimization length changes.

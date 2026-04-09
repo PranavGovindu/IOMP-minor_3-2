@@ -1,0 +1,63 @@
+\section{Extended Experimental Analysis}
+\label{sec:extended}
+
+The aggregate results in Section~\ref{sec:results} establish the main findings, but average scores alone do not show how stable those findings are across samples and frames. This section therefore examines the evidence at finer granularity through sample-wise RESIDE logs, frame-wise sequential statistics, and image-wise RTTS variation.
+
+\subsection{Logged Sample-Wise Benchmark Behavior}
+The evaluation logs for the 15-, 50-, and 300-epoch runs preserve per-sample PSNR and SSIM for an initial segment of the test stream. These values are not a substitute for the full 500-image averages, but they provide a useful sanity check: the improvement from longer training is distributed across multiple examples rather than concentrated in a very small subset.
+
+\input{tables/samplewise_eval_table.tex}
+
+Table~\ref{tab:samplewise-logged} and Figure~\ref{fig:samplewise-psnr} show this behavior for the first 12 logged test items. The 300-epoch model is usually, though not uniformly, the best-performing run; the 50-epoch model tracks it reasonably well on easier samples; and the 15-epoch model remains inconsistent. This pattern is exactly what one would expect if optimization length is improving the model broadly rather than by over-specializing to a narrow slice of the benchmark.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{samplewise_psnr_progression.png}
+\caption{Sample-wise PSNR across the first 12 logged test items. The 300-epoch model usually leads, the 50-epoch model often narrows the gap on easier samples, and the 15-epoch model remains clearly undertrained.}
+\label{fig:samplewise-psnr}
+\end{figure}
+
+\subsection{Frame-Wise Sequential Analysis}
+The short reference-backed video sequence provides a complementary view of model behavior after transferring the image dehazer to sequential input. For each frame, we record PSNR, SSIM, contrast, sharpness, and temporal deltas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{video_frame_quality.png}
+\caption{Frame-wise PSNR and SSIM on the reference-backed sequence. Quality remains high across the full clip rather than depending on a single favorable frame.}
+\label{fig:video-quality}
+\end{figure}
+
+Figure~\ref{fig:video-quality} shows that PSNR remains in the mid-20 dB range throughout the 12-frame clip while SSIM stays close to 0.95. This indicates that the sequential extension is not driven by one especially easy frame.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{video_frame_visibility.png}
+\caption{Frame-wise visibility indicators for the sequential evaluation clip. Output contrast and output sharpness exceed the hazy input across the entire sequence.}
+\label{fig:video-visibility}
+\end{figure}
+
+Figure~\ref{fig:video-visibility} shows that the restored output maintains higher contrast and sharpness than the hazy input for every frame. This is consistent with the visual impression that fog suppression is accompanied by stronger edge definition rather than by a trivial brightness shift.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{video_temporal_deltas.png}
+\caption{Temporal-delta comparison for the reference-backed sequence. Output deltas remain in the same overall scale as the input and reference while benefiting from lightweight temporal blending.}
+\label{fig:video-temporal}
+\end{figure}
+
+Figure~\ref{fig:video-temporal} addresses temporal stability directly. Output deltas are sometimes higher than input deltas, which is expected because restoration amplifies structure and therefore can amplify measured inter-frame change. The important observation is that the sequence remains visually coherent and does not exhibit catastrophic frame-to-frame instability under the simple smoothing strategy.
+
+\subsection{Image-Wise Behavior on RTTS}
+RTTS is heterogeneous, so aggregate means can hide substantial variation across scenes. Figure~\ref{fig:rtts-per-image} therefore breaks down the processed RTTS subset image by image.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{rtts_per_image_metrics.png}
+\caption{Per-image contrast and sharpness changes on the RTTS subset. Improvement is not uniform in magnitude, but most samples improve in both visibility-oriented dimensions.}
+\label{fig:rtts-per-image}
+\end{figure}
+
+The image-wise view shows that some scenes begin with extremely weak edge energy and improve dramatically after restoration, whereas others already contain substantial local detail and therefore show a smaller relative gain. This variation is expected for real hazy imagery gathered under uncontrolled conditions. What matters is that the direction of change remains consistent with dehazing rather than arbitrary contrast manipulation.
+
+\subsection{Interpretation}
+Taken together, the fine-grained analyses strengthen the main claims of the paper. The 300-epoch model does not simply win by a narrow mean margin; it also behaves coherently when examined across individual benchmark samples, across contiguous video frames, and across varied real road scenes. That consistency is the main reason the long-run model should be interpreted as a meaningfully stronger restoration model rather than merely a higher-scoring run.

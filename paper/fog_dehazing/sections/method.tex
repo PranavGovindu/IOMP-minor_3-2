@@ -1,0 +1,56 @@
+\section{Proposed Method}
+\label{sec:method}
+
+\subsection{Atmospheric Scattering Model}
+Single-image dehazing is commonly expressed through the atmospheric scattering model
+\begin{equation}
+I(x) = J(x)t(x) + A \bigl(1 - t(x)\bigr),
+\label{eq:atm}
+\end{equation}
+where $I(x)$ is the observed hazy image, $J(x)$ is the latent haze-free radiance, $A$ is the global atmospheric light, and $t(x)$ is the transmission map at pixel location $x$. Under homogeneous haze, transmission is often modeled as
+\begin{equation}
+t(x) = \exp(-\beta d(x)),
+\label{eq:transmission}
+\end{equation}
+where $\beta$ is the scattering coefficient and $d(x)$ is scene depth. Equations~\ref{eq:atm} and~\ref{eq:transmission} explain why distant regions lose contrast more severely: as depth increases, transmission decreases and the atmospheric component dominates the image formation process.
+
+Although the restoration model used in this paper is learned rather than analytical, the physical model remains important. It motivates the construction of synthetic paired datasets, clarifies why dehazing is closely tied to depth-dependent visibility loss, and provides the underlying interpretation for quantitative improvements in PSNR, SSIM, contrast, and edge clarity.
+
+\subsection{Backbone Choice: DehazeFormer-S}
+Our restoration backbone is DehazeFormer-S \cite{song2023vision}, the small variant of the DehazeFormer family. The model builds on hierarchical windowed attention, but adapts transformer design choices to low-level restoration by modifying normalization, local feature interaction, and reconstruction pathways relative to generic vision-transformer backbones. In practice, DehazeFormer-S offers a good balance between restoration quality and training cost, which makes it suitable for a controlled study in which multiple long schedules must be compared under matched conditions.
+
+The purpose of this paper is therefore not to introduce another dehazing architecture, but to examine the empirical behavior of a strong transformer baseline under carefully controlled training durations. DehazeFormer-S is well suited to that role because it is already competitive in the literature and can be analyzed without conflating backbone novelty with optimization effects.
+
+\subsection{System Architecture}
+Figure~\ref{fig:system-architecture} summarizes the proposed offline dehazing pipeline. A hazy road image or video frame is first mapped into shallow feature embeddings, which are then processed by the DehazeFormer-S transformer backbone. The backbone performs the main restoration step by combining local windowed attention with hierarchical feature refinement. During training, the reconstructed output is supervised directly against the haze-free target using the $\ell_1$ objective in Eq.~\ref{eq:l1}. During inference on sequential data, the restored frame is optionally passed through a lightweight temporal blending stage to suppress short-range flicker.
+
+This decomposition is important for the paper because it separates three distinct roles in the system: low-level feature extraction, transformer-based restoration, and temporal post-processing. Only the restoration core is learned as part of the dehazing backbone; the sequential smoothing stage is deliberately lightweight and is used only at inference time.
+
+From a modeling perspective, this architecture preserves a clear boundary between supervised restoration and deployment-time stabilization. The backbone is optimized only on paired image reconstruction, which keeps the training objective simple and well aligned with the available benchmark supervision. The temporal stage is applied after restoration and does not change the learned dehazing weights. This separation is useful because it allows the paper to evaluate image restoration quality directly while still reporting how the same trained model behaves on short sequential inputs.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{system_architecture.png}
+\caption{System architecture of the proposed offline dehazing pipeline. The model processes hazy images or video frames through shallow feature extraction and a DehazeFormer-S restoration backbone, with $\ell_1$ supervision during training and optional temporal blending during sequential inference.}
+\label{fig:system-architecture}
+\end{figure}
+
+\subsection{Training Objective}
+The reproduced training recipe optimizes a pixel-wise $\ell_1$ reconstruction loss. If $\hat{J}(x)$ denotes the restored output and $J(x)$ the haze-free target, the loss is
+\begin{equation}
+\mathcal{L}_{\ell_1} = \frac{1}{N}\sum_{x=1}^{N} \left\lVert \hat{J}(x) - J(x) \right\rVert_1,
+\label{eq:l1}
+\end{equation}
+where $N$ is the number of pixels in the training crop. This objective is simple, stable, and widely used in paired restoration. It allows the present study to focus on the effect of optimization length rather than introducing additional loss-engineering variables.
+
+Using a single reconstruction objective also makes the controlled study easier to interpret. Since the paper varies only training duration, changes in PSNR and SSIM can be attributed to optimization length rather than to auxiliary perceptual losses, adversarial components, or multi-stage supervision schemes. This is especially important in a study whose main goal is careful empirical characterization rather than architectural novelty.
+
+\subsection{Offline Video Inference and Temporal Smoothing}
+To examine whether an image-trained dehazing transformer can be transferred to sequential road-scene enhancement, each video frame is restored independently and then blended with the previous restored frame using a lightweight temporal smoother:
+\begin{equation}
+\tilde{J}_t = (1-\alpha)\hat{J}_t + \alpha \tilde{J}_{t-1},
+\label{eq:temporal}
+\end{equation}
+where $\hat{J}_t$ is the raw dehazed frame at time step $t$, $\tilde{J}_{t-1}$ is the previous smoothed output, and $\alpha$ is the blending factor. In our experiments, $\alpha=0.15$.
+
+This formulation is intentionally modest. It does not replace a dedicated video dehazing network, and it is not presented as a temporally optimized model. Instead, it provides a minimal way to study whether frame-wise transformer restoration can be extended to short video sequences without severe temporal instability. That boundary is important: the paper evaluates image dehazing with a lightweight sequential extension, not a full spatiotemporal dehazing architecture.

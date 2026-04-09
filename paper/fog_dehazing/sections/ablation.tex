@@ -1,0 +1,10 @@
+\section{Ablation Study: Effect of Training Duration}
+\label{sec:ablation}
+
+The central ablation in this paper varies only the number of training epochs while holding the architecture, dataset, optimizer, batch size, patch size, and evaluation protocol fixed. This narrow design is deliberate. It isolates the effect of optimization length without mixing in architectural changes or auxiliary training heuristics.
+
+From 15 to 50 epochs, PSNR improves by 2.35 dB and SSIM by 0.018. From 50 to 300 epochs, PSNR improves by a further 2.28 dB and SSIM by 0.034. These gains indicate that the longer schedule is not merely polishing an already converged model; optimization is still materially improving both pixel fidelity and structural consistency. In other words, the difference between the short and long schedules is scientifically meaningful, not cosmetic.
+
+The ablation also clarifies how to interpret the three regimes. The 15-epoch model is best viewed as under-optimized, the 50-epoch model as a reasonably mature restoration model, and the 300-epoch model as the strongest result under the reproduced configuration. This interpretation is supported not only by the aggregate metrics in Table~\ref{tab:main-results}, but also by the qualitative RESIDE comparisons, the sample-wise logged evaluation curves, and the stronger behavior observed on RTTS and in the short sequential setting.
+
+It is equally important to state what this ablation does \emph{not} show. It does not compare DehazeFormer-S against alternative backbones under identical conditions. It does not isolate the effect of temporal smoothing, data augmentation, or alternative objectives. Those remain valid directions for future experimentation. The value of the present ablation is narrower: it provides a controlled answer to how strongly optimization length influences restoration quality for a fixed transformer-based dehazing model.

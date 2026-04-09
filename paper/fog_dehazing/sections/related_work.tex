@@ -1,0 +1,22 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Prior-Based Dehazing}
+Early dehazing methods were driven by physical priors derived from the atmospheric scattering model. The dark channel prior (DCP) of He \emph{et al.} \cite{he2009dark} remains the best-known example: it assumes that in most clear outdoor patches at least one color channel contains low intensities, which can be exploited to estimate transmission and atmospheric light. Such priors were influential because they showed that dehazing could be framed as an inverse imaging problem rather than a purely heuristic enhancement problem.
+
+Prior-based models, however, break down in scenes where their assumptions no longer hold. Bright regions, sky, reflective surfaces, and non-homogeneous haze commonly induce color shifts or over-darkening. These limitations are particularly relevant in autonomous driving, where safety-critical objects may lie in precisely those distant low-contrast regions that prior-based methods struggle to reconstruct reliably.
+
+\subsection{CNN-Based Dehazing}
+Deep learning changed the field by replacing hand-designed transmission estimation with data-driven restoration. DehazeNet \cite{cai2016dehazenet} learned haze-relevant features from paired data, while AOD-Net \cite{li2017aod} reformulated the atmospheric model into an end-to-end trainable architecture. Later CNN families made the dehazing pipeline deeper and more specialized: GridDehazeNet \cite{liu2019griddehazenet} emphasized multi-scale attention, FFA-Net \cite{qin2019ffanet} pushed feature-fusion attention more aggressively, and MSBDN \cite{dong2020msbdn} used dense feature fusion and boosted decoding to improve restoration quality on difficult scenes. Contrastive compact dehazing models \cite{wu2021contrastive} then showed that careful supervision and representation shaping could yield strong quality without unrestricted model growth.
+
+CNN-based dehazing is still highly relevant because it established the supervised training practice used by most later methods: synthetic benchmark training, paired image losses, and PSNR/SSIM-based evaluation. It also exposed a recurring challenge that remains central to the present study: strong benchmark performance on synthetic indoor haze does not automatically translate to real driving scenes. In practice, many CNN-based papers report impressive indoor benchmark results while still relying on qualitative real-image evidence for outdoor validation. This paper follows the same caution by separating paired benchmark claims from RTTS real-image observations.
+
+\subsection{Transformer-Based Restoration}
+Vision transformers became attractive for image restoration because they improve long-range dependency modeling. Swin Transformer \cite{liu2021swin} introduced shifted-window attention, enabling hierarchical feature extraction with better scaling than global attention. For dehazing specifically, DeHamer \cite{guo2022dehamer} explored transformer-CNN hybridization with transmission-aware positional information, while DehazeFormer \cite{song2023vision} refined the design further by modifying normalization, activation, and spatial information aggregation choices for low-level restoration.
+
+DehazeFormer is attractive in this context for both scientific and practical reasons. It is a strong transformer-based backbone with clear experimental settings and strong published benchmark performance. That makes it appropriate for a study whose goal is not to introduce a new model family, but to examine the behavior of a competitive dehazing transformer under a controlled experimental protocol.
+
+\subsection{Benchmarks for Dehazing}
+Reliable evaluation in dehazing depends heavily on benchmark choice. RESIDE \cite{li2019reside} standardized synthetic training and testing splits, including the widely used Indoor Training Set (ITS) and the Synthetic Objective Testing Set (SOTS). It also introduced RTTS, a real-task-driven test set that better reflects downstream perception challenges in natural driving conditions. In this paper, RESIDE-Indoor is used for supervised training and paired evaluation, while RTTS is used qualitatively to assess whether the final model produces plausible improvements on real road imagery.
+
+Taken together, the literature motivates our design choice: use a strong transformer-based image dehazer as the core model, train it on a standard benchmark, measure how training duration affects quality, and validate the resulting model on both synthetic and real hazy road scenes.

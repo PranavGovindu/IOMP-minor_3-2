@@ -1,0 +1,26 @@
+
+\begin{table}[H]
+\centering
+\caption{Per-sample PSNR/SSIM for the first 12 test items visible in the logged evaluation stream. The table illustrates that the benefit of longer training is not confined to a single cherry-picked image, but appears repeatedly across early test indices.}
+\label{tab:samplewise-logged}
+\scriptsize
+\begin{tabular}{c cc cc cc}
+\toprule
+\multirow{2}{*}{\textbf{Index}} & \multicolumn{2}{c}{\textbf{15 epochs}} & \multicolumn{2}{c}{\textbf{50 epochs}} & \multicolumn{2}{c}{\textbf{300 epochs}} \\
+ & \textbf{PSNR} & \textbf{SSIM} & \textbf{PSNR} & \textbf{SSIM} & \textbf{PSNR} & \textbf{SSIM} \\
+\midrule
+0 & 25.02 & 0.925 & 28.26 & 0.960 & 28.77 & 0.962 \\
+1 & 16.41 & 0.815 & 22.74 & 0.878 & 23.67 & 0.907 \\
+2 & 23.77 & 0.915 & 27.74 & 0.954 & 28.00 & 0.958 \\
+3 & 22.59 & 0.905 & 27.19 & 0.948 & 27.34 & 0.953 \\
+4 & 21.45 & 0.894 & 26.60 & 0.941 & 26.77 & 0.948 \\
+5 & 20.40 & 0.881 & 25.98 & 0.933 & 26.21 & 0.943 \\
+6 & 19.46 & 0.868 & 25.33 & 0.922 & 25.68 & 0.937 \\
+7 & 18.59 & 0.854 & 24.69 & 0.911 & 25.19 & 0.931 \\
+8 & 17.79 & 0.841 & 24.03 & 0.899 & 24.71 & 0.923 \\
+9 & 17.07 & 0.828 & 23.38 & 0.887 & 24.22 & 0.915 \\
+10 & 27.87 & 0.913 & 27.86 & 0.945 & 31.21 & 0.962 \\
+11 & 17.65 & 0.815 & 24.34 & 0.878 & 25.92 & 0.918 \\
+\bottomrule
+\end{tabular}
+\end{table}

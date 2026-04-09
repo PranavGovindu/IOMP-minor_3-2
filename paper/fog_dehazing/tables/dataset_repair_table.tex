@@ -1,0 +1,18 @@
+
+\begin{table}[!b]
+\centering
+\small
+\caption{Dataset-normalization check before and after the filename-repair stage. The first preparation attempt reflected the raw clear-image counts, while the corrected pass duplicated GT names to align with the hazy filenames expected by the upstream loader.}
+\label{tab:dataset-repair}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Preparation pass} & \textbf{Train GT} & \textbf{Train Hazy} & \textbf{Test GT} & \textbf{Test Hazy} \\
+\midrule
+Initial normalization & 1399 & 13990 & 50 & 500 \\
+Corrected normalization & 13990 & 13990 & 500 & 500 \\
+\bottomrule
+\end{tabular}
+}
+\vspace{-0.35em}
+\end{table}

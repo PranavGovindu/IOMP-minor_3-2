@@ -1,0 +1,17 @@
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+The most important limitation of the study is domain mismatch. The model is trained on RESIDE-Indoor, which is synthetic and not fully representative of outdoor road scenes. Although the RTTS results are encouraging, qualitative improvement on a small real subset does not eliminate the synthetic-to-real gap. A more complete study would include larger-scale real-scene validation, outdoor fine-tuning, and downstream detection measurements on restored imagery.
+
+The second limitation is temporal modeling. The current sequential pipeline uses frame-wise DehazeFormer inference followed by simple temporal smoothing. This reduces visible flicker, but it is not equivalent to a dedicated video dehazing network. Future work should therefore examine temporally aware architectures, optical-flow-guided aggregation, or explicit temporal-consistency objectives.
+
+The third limitation is scope. The paper focuses on fog and haze removal rather than full adverse-weather restoration. Practical winter driving may also require handling snow, rain streaks, glare, mud, and sensor fusion. Those directions are important, but they fall outside the experimental boundary of the present work.
+
+Based on these limitations, the most natural next steps are:
+\begin{itemize}
+\item fine-tuning on more realistic road-scene datasets beyond RESIDE-Indoor;
+\item evaluating dedicated video dehazing models and temporal consistency losses;
+\item measuring downstream detection performance on restored RTTS scenes;
+\item extending the restoration setting to mixed-weather degradation, including snow;
+\item reducing inference latency while preserving the restoration quality of the long-run model.
+\end{itemize}

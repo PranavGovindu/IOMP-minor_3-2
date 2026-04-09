@@ -1,0 +1,93 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Paired Benchmark Performance}
+Table~\ref{tab:main-results} reports the main paired results on the 500-image RESIDE-Indoor test split. The trend is monotonic: increasing the training duration improves both PSNR and SSIM. The 15-epoch model remains clearly under-optimized, the 50-epoch model narrows the gap substantially, and the 300-epoch model yields the strongest reconstruction fidelity.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Main RESIDE-Indoor results for the controlled training-duration study. Because the optimizer, dataset, patch size, and evaluation protocol are fixed across runs, the gains can be attributed directly to longer optimization.}
+\label{tab:main-results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{Training Schedule} & \textbf{Epochs} & \textbf{Mean PSNR (dB)} & \textbf{Mean SSIM} \\
+\midrule
+15 epochs & 15 & 22.93 & 0.893 \\
+50 epochs & 50 & 25.28 & 0.911 \\
+300 epochs & 300 & \textbf{27.56} & \textbf{0.945} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+The numerical gains are not marginal. Relative to the 15-epoch run, the 300-epoch model improves PSNR by 4.63 dB and SSIM by 0.052. Even the intermediate 50-epoch run improves PSNR by 2.35 dB, indicating that DehazeFormer-S continues to benefit from sustained optimization under this setup.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\linewidth]{training_comparison.png}
+\caption{PSNR and SSIM across the three training schedules. Under fixed data and optimization settings, longer training consistently strengthens restoration quality.}
+\label{fig:training-comparison}
+\end{figure}
+
+\subsection{Qualitative Reconstruction on RESIDE}
+Paired metrics alone do not show where the improvement comes from. Figure~\ref{fig:reside-grid} provides representative qualitative comparisons from the RESIDE evaluation set. The 300-epoch model suppresses residual haze more effectively than the shorter runs while preserving color and boundary sharpness. The difference is especially visible in fine structures and distant low-contrast regions, where undertrained models tend to leave a whitish veil or produce weaker local contrast.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{reside_qualitative_grid.png}
+\caption{Representative qualitative comparisons on RESIDE. The 300-epoch model yields cleaner backgrounds, stronger local contrast, and better edge recovery than the shorter training schedules, consistent with the paired improvements in Table~\ref{tab:main-results}.}
+\label{fig:reside-grid}
+\end{figure}
+
+For autonomous-driving imagery, these visual differences matter because semantically relevant structures such as lane markings, sign contours, and vehicle silhouettes are often encoded in precisely the low-contrast regions that fog suppresses most severely.
+
+\subsection{Real-Image Validation on RTTS}
+Since RESIDE-Indoor is synthetic and indoor-focused, real-scene validation is necessary even when paired scores are strong. We therefore apply the final 300-epoch model to a six-image RTTS subset. Figure~\ref{fig:rtts-grid} shows representative before/after results. Within this limited sample, the model consistently improves visibility by lifting contrast, sharpening boundaries, and making distant structures easier to inspect, although the magnitude of change varies across scenes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{rtts_before_after_grid.png}
+\caption{Before/after results on a real RTTS subset. The restored outputs show stronger contrast and clearer object boundaries without relying on paired supervision.}
+\label{fig:rtts-grid}
+\end{figure}
+
+The aggregate RTTS summary is reported in Table~\ref{tab:rtts-summary}. Mean contrast rises from 34.47 to 52.95 and mean sharpness rises from 1011.83 to 1333.53. These statistics are not substitutes for paired benchmark metrics, but they provide compact quantitative evidence that the restoration modifies real hazy road scenes in a visibility-improving direction rather than merely overfitting synthetic reconstruction targets.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Summary statistics on the processed RTTS subset using the final 300-epoch model. These values are descriptive rather than benchmark replacements, but they summarize how the model alters real hazy road scenes within the small analyzed subset.}
+\label{tab:rtts-summary}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Statistic} & \textbf{Input} & \textbf{Output} \\
+\midrule
+Images processed & 6 & 6 \\
+Mean contrast & 34.47 & 52.95 \\
+Mean sharpness & 1011.83 & 1333.53 \\
+Mean width & 649.00 & 649.00 \\
+Mean height & 467.83 & 467.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\linewidth]{rtts_quality_chart.png}
+\caption{Visibility-oriented summary on the RTTS subset. Both contrast and sharpness increase after restoration, complementing the qualitative evidence in Figure~\ref{fig:rtts-grid}.}
+\label{fig:rtts-quality}
+\end{figure}
+
+\subsection{Sequential Offline Evaluation}
+To study whether the image-trained model transfers sensibly to short video sequences, the final 300-epoch model is applied frame-wise to a 12-frame hazy clip and followed by the temporal smoothing step in Eq.~\ref{eq:temporal}. On this reference-backed sequence, the method achieves 25.71 dB PSNR and 0.9491 SSIM while increasing mean contrast from 14.31 to 23.43 and mean sharpness from 18.37 to 65.81. Figure~\ref{fig:video-grid} illustrates representative frames.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{video_verification_grid.png}
+\caption{Verification frames from the sequential offline evaluation. The dehazed frames are visibly closer to the reference than the foggy input while remaining temporally coherent under lightweight blending.}
+\label{fig:video-grid}
+\end{figure}
+
+This result should be interpreted conservatively. It shows that the image dehazer transfers reasonably well to short sequential input, but it does not constitute evidence for a dedicated video-dehazing method. The temporal smoother is intentionally lightweight and is used here only to reduce short-range flicker in frame-wise restoration.

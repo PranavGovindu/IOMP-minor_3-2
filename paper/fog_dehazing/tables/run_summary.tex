@@ -1,0 +1,19 @@
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Summary of the three controlled DehazeFormer-S runs. The table records the common execution envelope used for the matched 15/50/300 epoch comparison.}
+\label{tab:run-summary}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Run} & \textbf{Epochs} & \textbf{PSNR} & \textbf{SSIM} & \textbf{GPU} & \textbf{CPU} \\
+\midrule
+15-epoch run & 15 & 22.93 & 0.893 & H200:4 & 32 \\
+50-epoch run & 50 & 25.28 & 0.911 & H200:4 & 32 \\
+300-epoch run & 300 & 27.56 & 0.945 & H200:4 & 32 \\
+\bottomrule
+\end{tabular}
+}
+\vspace{-0.25em}
+\end{table}

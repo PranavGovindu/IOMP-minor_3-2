@@ -1,0 +1,95 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[margin=0.72in,columnsep=0.24in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{url}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1em}
+\setlength{\textfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\floatsep}{8pt plus 1pt minus 2pt}
+\setlength{\intextsep}{8pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\raggedbottom
+\pagestyle{plain}
+\pagenumbering{arabic}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}
+  {\centering\normalfont\small\bfseries}
+  {\thesection.}{0.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{1.0ex plus 0.3ex minus 0.2ex}{0.6ex}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.9ex plus 0.2ex minus 0.1ex}{0.4ex}
+
+\hypersetup{
+  pdftitle={Offline Transformer-Based Fog Removal for Autonomous Driving: A Controlled Study with Sequential Evaluation},
+  pdfauthor={Dharavath Rakesh, Govindu Pranav, Aluka Asmitha Reddy, Bantupally Bhaskar},
+  pdfsubject={Two-column fog removal research paper},
+  pdfkeywords={image dehazing, fog removal, DehazeFormer, autonomous driving, RESIDE, RTTS}
+}
+
+\makeatletter
+\renewcommand{\maketitle}{}
+\makeatother
+
+\title{Offline Transformer-Based Fog Removal for Autonomous Driving:\\A Controlled Study with Sequential Evaluation}
+\author{}
+\date{}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\centering
+{\LARGE\bfseries Offline Transformer-Based Fog Removal for Autonomous Driving:\\[1pt] A Controlled Study with Sequential Evaluation\par}
+\vspace{0.35em}
+{\normalsize Dharavath Rakesh, Govindu Pranav, Aluka Asmitha Reddy, Bantupally Bhaskar\par}
+{\small Department of CSE (Artificial Intelligence and Machine Learning),\\
+Sreyas Institute of Engineering and Technology, Hyderabad, India\par}
+\vspace{0.6em}
+\noindent\textbf{Abstract---}
+Fog degrades contrast, attenuates distant structure, and weakens object boundaries in road scenes, which directly affects camera-based perception for autonomous driving. This paper studies offline transformer-based dehazing with DehazeFormer-S as the restoration backbone and evaluates the effect of training duration under a controlled experimental protocol. The model is trained on the RESIDE-Indoor benchmark using paired supervision and then examined on both paired synthetic test images and a small unpaired real-image subset from RTTS.
+
+We conduct a matched 15/50/300 epoch study in which the architecture, optimizer, batch size, patch size, and evaluation procedure are held fixed. The final 300-epoch model achieves \textbf{27.56 dB PSNR} and \textbf{0.945 SSIM} on 500 RESIDE test images, improving over the 15-epoch run (22.93 dB / 0.893) and the 50-epoch run (25.28 dB / 0.911). To assess behavior beyond synthetic paired evaluation, we apply the final model to a six-image RTTS subset and observe consistent visibility gains, with mean contrast increasing from 34.47 to 52.95 and mean sharpness from 1011.83 to 1333.53. We further examine transfer from image restoration to short sequential input by combining frame-wise dehazing with lightweight temporal smoothing, obtaining 25.71 dB PSNR and 0.9491 SSIM on a reference-backed clip.
+
+The empirical findings are straightforward. First, DehazeFormer-S remains highly effective under the atmospheric degradation regime represented by RESIDE. Second, longer optimization materially improves both quantitative fidelity and qualitative visibility. Third, an image-trained transformer can serve as a viable backbone for offline road-scene enhancement, although the synthetic-to-real gap and the absence of dedicated temporal modeling remain important limitations.
+\par\vspace{0.35em}
+\noindent\textbf{Index Terms---} image dehazing, fog removal, autonomous driving, DehazeFormer, RESIDE, RTTS, transformer, video restoration
+\vspace{0.55em}
+\end{@twocolumnfalse}
+]
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experimental_setup}
+\input{sections/system_engineering}
+\input{sections/results}
+\input{sections/extended_analysis}
+\input{sections/ablation}
+\input{sections/limitations_future_work}
+\input{sections/conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

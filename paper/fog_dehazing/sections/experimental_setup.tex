@@ -1,0 +1,66 @@
+\section{Experimental Setup}
+\label{sec:exp}
+
+\subsection{Datasets}
+The primary supervised dataset is RESIDE-Indoor, derived from the RESIDE benchmark \cite{li2019reside}. The normalized training split used in our experiments contains 13,990 hazy/clean image pairs, while the test split contains 500 paired samples. This matches the indoor benchmark setting used by the official DehazeFormer experiments. During data preparation, each hazy image was aligned with a ground-truth image carrying the same filename, ensuring compatibility with the training loader and preserving a strict one-to-one correspondence during optimization and evaluation.
+
+To complement paired synthetic evaluation, we also test the final model on a six-image RTTS subset. RTTS is a real-task-driven hazy road-scene benchmark released with RESIDE. Since paired ground truth is not available, RTTS is used only for limited real-scene analysis and for visibility-oriented summary statistics such as contrast and sharpness.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.76\linewidth]{dataset_usage.png}
+\caption{Roles of the two datasets used in the study. RESIDE-Indoor is used for supervised training and paired quantitative evaluation, while RTTS is used only for realism-oriented qualitative analysis and visibility statistics. Keeping these roles separate avoids mixing synthetic reconstruction metrics with unpaired real-scene observations.}
+\label{fig:dataset-usage}
+\end{figure}
+
+\subsection{Training Configuration}
+All three controlled runs use the same backbone, optimizer family, batch size, patch size, and evaluation protocol. The only variable is total training duration. Training is executed with distributed data parallelism on four H200 GPUs. The reproduced indoor configuration uses AdamW, a learning rate of $2\times10^{-4}$, batch size 16, patch size 256, and evaluation after every epoch. The training objective is the $\ell_1$ loss in Eq.~\ref{eq:l1}.
+
+\begin{table}[!t]
+\centering
+\small
+\caption{Training configuration shared by all DehazeFormer-S experiments. Because every run uses the same dataset, optimizer, batch size, patch size, and evaluation procedure, the 15/50/300 comparison isolates the effect of optimization length.}
+\label{tab:setup}
+\begin{tabular}{@{}p{0.33\linewidth} p{0.61\linewidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Configuration} \\
+\midrule
+Backbone & DehazeFormer-S \\
+Codebase & Official DehazeFormer repository commit \texttt{5af7c34} \\
+Dataset & RESIDE-IN\\(13,990 train / 500 test) \\
+Training schedules & 15, 50, and 300 epochs \\
+Optimizer & AdamW \\
+Learning rate & $2\times10^{-4}$ \\
+Loss & $\ell_1$ reconstruction loss \\
+Batch size & 16 \\
+Patch size & 256 \\
+Eval. frequency & every epoch \\
+Hardware & 4$\times$H200, 32 CPU cores,\\131072 MB memory \\
+Execution mode & \texttt{torchrun}\\\texttt{--nproc\_per\_node 4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation Metrics}
+For paired evaluation, we use PSNR and SSIM. Given a reference image $J$ and a restored image $\hat{J}$, the mean squared error is
+\begin{equation}
+\mathrm{MSE} = \frac{1}{N} \sum_{x=1}^{N} \left( \hat{J}(x) - J(x) \right)^2,
+\end{equation}
+and PSNR is
+\begin{equation}
+\mathrm{PSNR} = 10 \log_{10}\left(\frac{L^2}{\mathrm{MSE}}\right),
+\label{eq:psnr}
+\end{equation}
+where $L$ is the dynamic range of the image intensities. Higher PSNR indicates lower pixel-wise distortion.
+
+SSIM complements PSNR by measuring structural similarity:
+\begin{equation}
+\mathrm{SSIM}(J,\hat{J}) =
+\frac{(2\mu_J\mu_{\hat{J}} + c_1)(2\sigma_{J\hat{J}} + c_2)}
+{(\mu_J^2 + \mu_{\hat{J}}^2 + c_1)(\sigma_J^2 + \sigma_{\hat{J}}^2 + c_2)},
+\label{eq:ssim}
+\end{equation}
+where $\mu$ denotes mean intensity, $\sigma^2$ denotes variance, and $\sigma_{J\hat{J}}$ denotes covariance. For RTTS and video evaluation, where paired supervision is absent or limited, we additionally report contrast, sharpness, and frame-wise temporal deltas as descriptive indicators of visibility and stability.
+
+\subsection{Evaluation Protocol}
+The evaluation protocol is intentionally narrow. The architecture is fixed and only training duration is varied, which makes the 15/50/300 comparison a clean ablation rather than a mixed benchmark. The best-performing model from this study is then examined in two follow-up settings: on RTTS road scenes for limited real-image analysis, and on a short hazy sequence for sequential offline evaluation. This progression from paired synthetic evaluation to unpaired real imagery and then to sequential restoration allows the paper to separate what is measured directly from what is only suggested qualitatively.
