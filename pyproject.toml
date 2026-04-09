@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fog-paper-repo"
+version = "0.1.0"
+description = "Paper, code, and artifacts for offline transformer-based fog removal"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "opencv-python",
+  "Pillow",
+  "torch",
+  "PyYAML",
+  "modal",
+  "huggingface-hub",
+  "tensorboardX",
+  "tqdm",
+]
+
+[project.scripts]
+minor32 = "minor32.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
