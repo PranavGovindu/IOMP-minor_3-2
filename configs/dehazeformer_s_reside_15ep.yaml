@@ -1,0 +1,64 @@
+name: dehazeformer_s_reside_15ep
+description: 15-epoch H200 DDP DehazeFormer-S run on RESIDE-IN for the project checkpoint.
+kind: upstream_train
+upstream:
+  key: dehazeformer
+local_pipeline:
+  mode: dcp
+  temporal_alpha: 0.15
+  enable_desnow: false
+  preserve_audio: false
+remote_job:
+  env:
+    PYTHONUNBUFFERED: "1"
+  dataset_links:
+    data/RESIDE-IN: /datasets/RESIDE-IN
+  resources:
+    gpu: H200:4
+    cpu: 32
+    memory_mb: 131072
+    timeout_minutes: 720
+stages:
+  train:
+    command:
+      - torchrun
+      - --standalone
+      - --nnodes
+      - "1"
+      - --nproc_per_node
+      - "4"
+      - /root/src/minor32/upstreams/dehazeformer_ddp_train.py
+      - --upstream-root
+      - /cache/upstream/dehazeformer
+      - --model
+      - dehazeformer-s
+      - --num_workers
+      - "8"
+      - --epochs-override
+      - "15"
+      - --data_dir
+      - ./data
+      - --dataset
+      - RESIDE-IN
+      - --exp
+      - indoor
+      - --save_dir
+      - /artifacts/dehazeformer_s_reside_15ep/saved_models
+      - --log_dir
+      - /artifacts/dehazeformer_s_reside_15ep/logs
+  eval:
+    command:
+      - python
+      - test.py
+      - --model
+      - dehazeformer-s
+      - --data_dir
+      - ./data
+      - --dataset
+      - RESIDE-IN
+      - --exp
+      - indoor
+      - --save_dir
+      - /artifacts/dehazeformer_s_reside_15ep/saved_models
+      - --result_dir
+      - /artifacts/dehazeformer_s_reside_15ep/results

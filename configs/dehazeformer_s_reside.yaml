@@ -1,0 +1,78 @@
+name: dehazeformer_s_reside
+description: Fine-tune DehazeFormer-S on RESIDE ITS + OTS with SOTS validation.
+kind: upstream_train
+upstream:
+  key: dehazeformer
+local_pipeline:
+  mode: dcp
+  temporal_alpha: 0.15
+  enable_desnow: false
+  preserve_audio: false
+remote_job:
+  env:
+    PYTHONUNBUFFERED: "1"
+  dataset_links:
+    data/RESIDE-IN: /datasets/RESIDE-IN
+  resources:
+    gpu: H200:4
+    cpu: 32
+    memory_mb: 131072
+    timeout_minutes: 720
+stages:
+  train:
+    command:
+      - torchrun
+      - --standalone
+      - --nnodes
+      - "1"
+      - --nproc_per_node
+      - "4"
+      - /root/src/minor32/upstreams/dehazeformer_ddp_train.py
+      - --upstream-root
+      - /cache/upstream/dehazeformer
+      - --model
+      - dehazeformer-s
+      - --num_workers
+      - "8"
+      - --data_dir
+      - ./data
+      - --dataset
+      - RESIDE-IN
+      - --exp
+      - indoor
+      - --save_dir
+      - /artifacts/dehazeformer_s_reside/saved_models
+      - --log_dir
+      - /artifacts/dehazeformer_s_reside/logs
+  eval:
+    command:
+      - python
+      - test.py
+      - --model
+      - dehazeformer-s
+      - --data_dir
+      - ./data
+      - --dataset
+      - RESIDE-IN
+      - --exp
+      - indoor
+      - --save_dir
+      - /artifacts/dehazeformer_s_reside/saved_models
+      - --result_dir
+      - /artifacts/dehazeformer_s_reside/results
+  infer:
+    command:
+      - python
+      - test.py
+      - --model
+      - dehazeformer-s
+      - --data_dir
+      - ./data
+      - --dataset
+      - RESIDE-IN
+      - --exp
+      - indoor
+      - --save_dir
+      - /artifacts/dehazeformer_s_reside/saved_models
+      - --result_dir
+      - /artifacts/dehazeformer_s_reside/results
