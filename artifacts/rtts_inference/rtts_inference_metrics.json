@@ -1,0 +1,99 @@
+{
+  "checkpoint": "/home/pranav/minor32/runs/modal/dehazeformer_s_reside_300ep/dehazeformer-s.pth",
+  "images": [
+    {
+      "input_image": "/home/pranav/minor32/data/RTTS/AM_Bing_217.png",
+      "output_image": "/home/pranav/minor32/runs/rtts_inference/AM_Bing_217.png",
+      "summary": {
+        "height": 576.0,
+        "input_contrast": 45.907779693603516,
+        "input_sharpness": 5196.53759765625,
+        "output_contrast": 56.21182632446289,
+        "output_sharpness": 5746.83984375,
+        "width": 990.0
+      }
+    },
+    {
+      "input_image": "/home/pranav/minor32/data/RTTS/BD_Baidu_058.png",
+      "output_image": "/home/pranav/minor32/runs/rtts_inference/BD_Baidu_058.png",
+      "summary": {
+        "height": 330.0,
+        "input_contrast": 29.881629943847656,
+        "input_sharpness": 18.229063034057617,
+        "output_contrast": 45.164588928222656,
+        "output_sharpness": 57.7553825378418,
+        "width": 550.0
+      }
+    },
+    {
+      "input_image": "/home/pranav/minor32/data/RTTS/BJ_Google_116.png",
+      "output_image": "/home/pranav/minor32/runs/rtts_inference/BJ_Google_116.png",
+      "summary": {
+        "height": 604.0,
+        "input_contrast": 30.85533332824707,
+        "input_sharpness": 196.35784912109375,
+        "output_contrast": 48.52928924560547,
+        "output_sharpness": 399.0320129394531,
+        "width": 738.0
+      }
+    },
+    {
+      "input_image": "/home/pranav/minor32/data/RTTS/CC_Bing_242.png",
+      "output_image": "/home/pranav/minor32/runs/rtts_inference/CC_Bing_242.png",
+      "summary": {
+        "height": 367.0,
+        "input_contrast": 50.43940353393555,
+        "input_sharpness": 17.581892013549805,
+        "output_contrast": 63.33027648925781,
+        "output_sharpness": 41.550750732421875,
+        "width": 384.0
+      }
+    },
+    {
+      "input_image": "/home/pranav/minor32/data/RTTS/CD_Google_135.png",
+      "output_image": "/home/pranav/minor32/runs/rtts_inference/CD_Google_135.png",
+      "summary": {
+        "height": 330.0,
+        "input_contrast": 20.21784210205078,
+        "input_sharpness": 194.88232421875,
+        "output_contrast": 46.71830749511719,
+        "output_sharpness": 608.534423828125,
+        "width": 500.0
+      }
+    },
+    {
+      "input_image": "/home/pranav/minor32/data/RTTS/CQ_Google_615.png",
+      "output_image": "/home/pranav/minor32/runs/rtts_inference/CQ_Google_615.png",
+      "summary": {
+        "height": 600.0,
+        "input_contrast": 29.51785659790039,
+        "input_sharpness": 447.36248779296875,
+        "output_contrast": 57.73593521118164,
+        "output_sharpness": 1147.4603271484375,
+        "width": 732.0
+      }
+    }
+  ],
+  "input_root": "/home/pranav/minor32/data/RTTS",
+  "output_root": "/home/pranav/minor32/runs/rtts_inference",
+  "pipeline": {
+    "device": "cpu",
+    "mode": "dehazeformer-image-dir",
+    "model_name": "dehazeformer-s",
+    "patterns": [
+      "*.png",
+      "*.jpg",
+      "*.jpeg",
+      "*.bmp"
+    ]
+  },
+  "summary": {
+    "height": 467.8333333333333,
+    "images": 6.0,
+    "input_contrast": 34.469974199930824,
+    "input_sharpness": 1011.8252023061117,
+    "output_contrast": 52.948370615641274,
+    "output_sharpness": 1333.5287901560466,
+    "width": 649.0
+  }
+}

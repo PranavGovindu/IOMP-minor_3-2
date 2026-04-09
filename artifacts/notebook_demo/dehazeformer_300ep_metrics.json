@@ -1,0 +1,157 @@
+{
+  "checkpoint": "/home/pranav/minor32/runs/modal/dehazeformer_s_reside_300ep/dehazeformer-s.pth",
+  "frames": [
+    {
+      "input_contrast": 15.879338264465332,
+      "input_sharpness": 19.202394485473633,
+      "output_contrast": 28.2708683013916,
+      "output_sharpness": 80.4507827758789,
+      "psnr": 26.04126041534633,
+      "ssim": 0.9404752850532532
+    },
+    {
+      "input_contrast": 15.585521697998047,
+      "input_sharpness": 19.236770629882812,
+      "input_temporal_delta": 1.0319271087646484,
+      "output_contrast": 27.84742546081543,
+      "output_sharpness": 79.60755157470703,
+      "output_temporal_delta": 1.2625000476837158,
+      "psnr": 26.04690578491544,
+      "reference_temporal_delta": 1.9653645753860474,
+      "ssim": 0.9415637254714966
+    },
+    {
+      "input_contrast": 15.297168731689453,
+      "input_sharpness": 19.122915267944336,
+      "input_temporal_delta": 1.0503125190734863,
+      "output_contrast": 26.660629272460938,
+      "output_sharpness": 75.87179565429688,
+      "output_temporal_delta": 5.344843864440918,
+      "psnr": 26.371653222916834,
+      "reference_temporal_delta": 2.1366145610809326,
+      "ssim": 0.9478771090507507
+    },
+    {
+      "input_contrast": 15.337671279907227,
+      "input_sharpness": 19.084688186645508,
+      "input_temporal_delta": 0.27692708373069763,
+      "output_contrast": 26.138273239135742,
+      "output_sharpness": 73.58317565917969,
+      "output_temporal_delta": 2.8257813453674316,
+      "psnr": 26.230420514662285,
+      "reference_temporal_delta": 2.093698024749756,
+      "ssim": 0.9492813348770142
+    },
+    {
+      "input_contrast": 15.078883171081543,
+      "input_sharpness": 19.0098934173584,
+      "input_temporal_delta": 1.083593726158142,
+      "output_contrast": 25.497671127319336,
+      "output_sharpness": 72.85533905029297,
+      "output_temporal_delta": 2.067187547683716,
+      "psnr": 26.428845603478738,
+      "reference_temporal_delta": 1.2968229055404663,
+      "ssim": 0.9482159614562988
+    },
+    {
+      "input_contrast": 14.726207733154297,
+      "input_sharpness": 18.4672908782959,
+      "input_temporal_delta": 1.0708333253860474,
+      "output_contrast": 24.131792068481445,
+      "output_sharpness": 67.20206451416016,
+      "output_temporal_delta": 4.026041507720947,
+      "psnr": 26.569169001498416,
+      "reference_temporal_delta": 2.900104284286499,
+      "ssim": 0.9509612917900085
+    },
+    {
+      "input_contrast": 14.132092475891113,
+      "input_sharpness": 18.586563110351562,
+      "input_temporal_delta": 1.8102083206176758,
+      "output_contrast": 22.659730911254883,
+      "output_sharpness": 64.22689819335938,
+      "output_temporal_delta": 4.025000095367432,
+      "psnr": 26.202787695686265,
+      "reference_temporal_delta": 1.2598437070846558,
+      "ssim": 0.9522959589958191
+    },
+    {
+      "input_contrast": 13.494660377502441,
+      "input_sharpness": 18.12791633605957,
+      "input_temporal_delta": 1.7846875190734863,
+      "output_contrast": 21.4632568359375,
+      "output_sharpness": 60.88330078125,
+      "output_temporal_delta": 3.301041603088379,
+      "psnr": 25.727834616065227,
+      "reference_temporal_delta": 2.1689584255218506,
+      "ssim": 0.952170193195343
+    },
+    {
+      "input_contrast": 13.495943069458008,
+      "input_sharpness": 17.647499084472656,
+      "input_temporal_delta": 0.37822917103767395,
+      "output_contrast": 20.727994918823242,
+      "output_sharpness": 58.49002456665039,
+      "output_temporal_delta": 2.3898959159851074,
+      "psnr": 25.186452851843967,
+      "reference_temporal_delta": 1.9678125381469727,
+      "ssim": 0.951629638671875
+    },
+    {
+      "input_contrast": 13.195144653320312,
+      "input_sharpness": 17.682395935058594,
+      "input_temporal_delta": 1.0642708539962769,
+      "output_contrast": 19.839868545532227,
+      "output_sharpness": 55.04130172729492,
+      "output_temporal_delta": 2.5403125286102295,
+      "psnr": 24.921255645680578,
+      "reference_temporal_delta": 2.1909375190734863,
+      "ssim": 0.9530314207077026
+    },
+    {
+      "input_contrast": 12.904143333435059,
+      "input_sharpness": 17.19447898864746,
+      "input_temporal_delta": 1.0355207920074463,
+      "output_contrast": 19.284618377685547,
+      "output_sharpness": 51.483455657958984,
+      "output_temporal_delta": 1.9393229484558105,
+      "psnr": 24.480047477181294,
+      "reference_temporal_delta": 1.188906192779541,
+      "ssim": 0.9510166645050049
+    },
+    {
+      "input_contrast": 12.595739364624023,
+      "input_sharpness": 17.028018951416016,
+      "input_temporal_delta": 1.0189062356948853,
+      "output_contrast": 18.620058059692383,
+      "output_sharpness": 50.03334045410156,
+      "output_temporal_delta": 1.8817708492279053,
+      "psnr": 24.276265851635795,
+      "reference_temporal_delta": 2.066718816757202,
+      "ssim": 0.9505332708358765
+    }
+  ],
+  "input_video": "/home/pranav/minor32/runs/test_assets/hazy.mp4",
+  "output_video": "/home/pranav/minor32/runs/notebook_demo/dehazeformer_300ep_output.mp4",
+  "pipeline": {
+    "device": "cpu",
+    "mode": "dehazeformer",
+    "model_name": "dehazeformer-s",
+    "preserve_audio": true,
+    "temporal_alpha": 0.15
+  },
+  "runtime_seconds": 4.45,
+  "summary": {
+    "fps": 8.0,
+    "frames": 12.0,
+    "height": 120.0,
+    "input_contrast": 14.310209512710571,
+    "input_sharpness": 18.365902105967205,
+    "output_contrast": 23.428515593210857,
+    "output_sharpness": 65.81075255076091,
+    "psnr": 25.70690822340926,
+    "ssim": 0.9490876545508703,
+    "width": 160.0
+  },
+  "upstream_root": "/home/pranav/minor32/external/dehazeformer"
+}
